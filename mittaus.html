@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tärinävahti – mittaus</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <h1>Tärinävahti – mittaus</h1>
+    <p>Puhelin pyykkikoneen päällä · <a href="index.html">Avaa dashboard</a></p>
+  </header>
+
+  <main>
+    <div id="secureWarn" class="notice error hidden">
+      Sivu ei ole HTTPS-osoitteessa, joten selain ei anna lukea liikeanturia. Avaa sivu GitHub Pages -osoitteesta.
+    </div>
+    <div id="simNotice" class="notice hidden">
+      Simulaatiotila: anturin sijaan käytetään keksittyä tärinädataa (testaukseen tietokoneella).
+    </div>
+
+    <section class="panel">
+      <h2>Asetukset</h2>
+      <div class="field">
+        <label for="writeKey">ThingSpeak Write API Key</label>
+        <input id="writeKey" type="password" autocomplete="off" placeholder="esim. ABCD1234EFGH5678">
+      </div>
+      <div class="row">
+        <div class="field">
+          <label for="onThr">Käynnistysraja (m/s²)</label>
+          <input id="onThr" type="number" step="0.01" min="0">
+        </div>
+        <div class="field">
+          <label for="offThr">Pysähtymisraja (m/s²)</label>
+          <input id="offThr" type="number" step="0.01" min="0">
+        </div>
+      </div>
+      <div class="row">
+        <button id="startBtn" class="primary">Aloita mittaus</button>
+        <button id="stopBtn" class="danger" disabled>Lopeta</button>
+        <button id="csvBtn">Lataa CSV</button>
+      </div>
+    </section>
+
+    <section class="cards">
+      <div class="card">
+        <div class="label">Tila</div>
+        <div id="stateVal" class="value state-off">Ei käynnissä</div>
+        <div id="stateSub" class="sub">&nbsp;</div>
+      </div>
+      <div class="card">
+        <div class="label">Tärinätaso nyt (RMS)</div>
+        <div id="liveVal" class="value">–</div>
+        <div class="meter"><div id="liveBar" class="bar"></div><div id="liveMark" class="mark"></div></div>
+        <div class="sub">Punainen viiva = käynnistysraja</div>
+      </div>
+      <div class="card">
+        <div class="label">Viimeksi lähetetty</div>
+        <div id="sentVal" class="value">–</div>
+        <div id="sentSub" class="sub">&nbsp;</div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Loki</h2>
+      <ol id="log" reversed></ol>
+    </section>
+  </main>
+
+  <footer>AT00BT74 IoT-perusteet · Joonas Viberg</footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/mittaus.js"></script>
+</body>
+</html>

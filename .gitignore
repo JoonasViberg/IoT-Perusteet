@@ -1,0 +1,5 @@
+# Raportti ja omat muistiinpanot eivät kuulu julkiseen repositorioon
+raportti/
+*.docx
+~$*
+.vscode/

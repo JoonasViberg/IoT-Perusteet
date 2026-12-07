@@ -1,0 +1,20 @@
+sequenceDiagram
+  autonumber
+  participant S as Kiihtyvyysanturi
+  participant P as Mittaussivu (puhelin)
+  participant T as ThingSpeak
+  participant D as Dashboard (selain)
+  loop ~60 kertaa sekunnissa
+    S->>P: devicemotion (x, y, z m/s²)
+    P->>P: painovoiman poisto, |a| = √(x²+y²+z²)
+  end
+  loop 20 s välein
+    P->>P: RMS ja huippuarvo jaksolta, tilakone
+    P->>T: HTTPS POST /update.json (api_key, field1–6, status)
+    T-->>P: {"entry_id": n} (tai 0 = hylätty)
+  end
+  loop 20 s välein
+    D->>T: HTTPS GET /channels/{id}/feeds.json?minutes=…
+    T-->>D: JSON {channel, feeds[]}
+    D->>D: pesukertojen tunnistus, kortit, Google Charts -kaavio
+  end

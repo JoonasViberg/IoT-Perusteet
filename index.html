@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tärinävahti – dashboard</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://www.gstatic.com/charts/loader.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Tärinävahti – pyykkikoneen seuranta</h1>
+    <p>Data: ThingSpeak · Päivittyy automaattisesti · <a href="mittaus.html">Mittaussivu (puhelimelle)</a></p>
+  </header>
+
+  <main>
+    <div id="configWarn" class="notice error hidden">
+      Kanavan numero puuttuu. Lisää ThingSpeak-kanavan Channel ID tiedostoon <code>js/config.js</code>.
+      (Kokeile esittelytilaa lisäämällä osoitteen perään <code>?demo</code>.)
+    </div>
+    <div id="errorBox" class="notice error hidden"></div>
+    <div id="demoNotice" class="notice hidden">Esittelytila: kaavio näyttää keksittyä esimerkkidataa.</div>
+
+    <section class="cards">
+      <div class="card">
+        <div class="label">Koneen tila</div>
+        <div id="stateVal" class="value">–</div>
+        <div id="stateSub" class="sub">&nbsp;</div>
+      </div>
+      <div class="card">
+        <div class="label">Tärinätaso nyt (RMS)</div>
+        <div id="levelVal" class="value">–</div>
+        <div id="levelSub" class="sub">&nbsp;</div>
+      </div>
+      <div class="card">
+        <div class="label">Nykyisen pesun kesto</div>
+        <div id="elapsedVal" class="value">–</div>
+        <div id="elapsedSub" class="sub">&nbsp;</div>
+      </div>
+      <div class="card">
+        <div class="label">Edellinen pesu</div>
+        <div id="lastVal" class="value">–</div>
+        <div id="lastSub" class="sub">&nbsp;</div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="toolbar">
+        <h2 style="margin:0;flex:1">Mittaushistoria</h2>
+        <label for="range">Aikaväli</label>
+        <select id="range">
+          <option value="180">3 tuntia</option>
+          <option value="720">12 tuntia</option>
+          <option value="1440" selected>24 tuntia</option>
+          <option value="10080">7 vuorokautta</option>
+        </select>
+        <button id="refreshBtn">Päivitä</button>
+      </div>
+      <div id="chart"></div>
+    </section>
+
+    <section class="panel">
+      <h2>Tunnistetut pesukerrat</h2>
+      <table>
+        <thead><tr><th>Alkoi</th><th>Päättyi</th><th>Kesto</th></tr></thead>
+        <tbody id="cycles"><tr><td colspan="3">Ladataan…</td></tr></tbody>
+      </table>
+    </section>
+  </main>
+
+  <footer>AT00BT74 IoT-perusteet · Joonas Viberg · <span id="updated"></span></footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

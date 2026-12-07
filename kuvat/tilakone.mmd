@@ -1,0 +1,8 @@
+stateDiagram-v2
+  direction LR
+  [*] --> SEIS
+  SEIS --> EHDOKAS: RMS ≥ käynnistysraja
+  EHDOKAS --> SEIS: RMS < käynnistysraja
+  EHDOKAS --> PYÖRII: 2 peräkkäistä jaksoa rajan yli (status "Pesu alkoi")
+  PYÖRII --> PYÖRII: RMS ≥ pysähtymisraja (päivitä viimeisin aktiivisuus)
+  PYÖRII --> SEIS: RMS < pysähtymisraja 5 min ajan (field5 = kesto, status "Pesu päättyi")

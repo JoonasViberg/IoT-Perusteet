@@ -1,0 +1,19 @@
+flowchart LR
+  subgraph L1["Havaintokerros"]
+    A["Pyykkikone<br/>(tärinä)"] --> B["Puhelimen<br/>kiihtyvyysanturi"]
+  end
+  subgraph L2["Laite / edge"]
+    B --> C["mittaus.html + mittaus.js<br/>puhelimen selaimessa<br/>• painovoiman poisto<br/>• 20 s RMS + huippu<br/>• tilakone pyörii/seis"]
+  end
+  subgraph L3["Verkko"]
+    C -- "Wi-Fi + HTTPS POST<br/>/update.json" --> D(("Internet"))
+  end
+  subgraph L4["Backend / pilvi"]
+    D --> E[("ThingSpeak-kanava<br/>field1–field6 + status")]
+  end
+  subgraph L5["Sovelluskerros"]
+    E -- "HTTPS GET<br/>feeds.json (JSON)" --> F["Dashboard index.html<br/>HTML + CSS + JS<br/>Google Charts"]
+    F --> G["Käyttäjä<br/>selaimessa"]
+  end
+  H["GitHub Pages<br/>(HTTPS-hosting)"] -. "jakaa sivut" .-> C
+  H -. "jakaa sivut" .-> F
