@@ -10,7 +10,7 @@
 // =============================================================
 
 const CONFIG = {
-  CHANNEL_ID: 'XXXXXXX',     // esim. '3123456'
+  CHANNEL_ID: '3612744',     // esim. '3123456'
   READ_API_KEY: '',          // tyhjä, jos kanava on julkinen
 
   // Lähetysväli sekunteina. ThingSpeakin ilmaisversio hyväksyy
