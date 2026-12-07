@@ -19,8 +19,8 @@ const CONFIG = {
 
   // Raja-arvot (m/s²) tärinätason RMS-arvolle. Säädä kalibroinnin jälkeen;
   // mittaussivulla arvoja voi muuttaa myös lennosta.
-  ON_THRESHOLD: 0.10,        // tämän ylitys → kone käy
-  OFF_THRESHOLD: 0.06,       // tämän alitus riittävän pitkään → kone pysähtyi
+  ON_THRESHOLD: 0.025,       // tämän ylitys → kone käy (kalibroitu 7.12.2026)
+  OFF_THRESHOLD: 0.015,      // tämän alitus riittävän pitkään → kone pysähtyi
 
   START_WINDOWS: 2,          // montako peräkkäistä jaksoa rajan yli ennen kuin pesu alkaa
   STOP_DELAY_MIN: 5,         // montako minuuttia hiljaista ennen kuin pesu katsotaan päättyneeksi
